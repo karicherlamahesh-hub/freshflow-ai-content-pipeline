@@ -10,7 +10,7 @@ This release adds guides for sending requests to the FreshFlow API and for setti
 
 - API reference: see the FreshFlow webhook request and its responses on one page in the [API reference](api-reference.md).
 - API quick start: send your first request with curl. Follow the [API quick start](api-quick-start.md).
-- Setup guide: run FreshFlow on Linux with Docker in ten steps. Follow the [setup guide](setup-guide.md).
+- Setup guide: run FreshFlow on Linux with Docker in twelve steps. Follow the [setup guide](setup-guide.md).
 - Troubleshooting guide: fix common problems with n8n, the terminal, and the test request. Open the [troubleshooting guide](troubleshooting.md).
 - Writing guidelines: see the rules used to write these docs in the [style guide](style-guide.md).
 
