@@ -13,15 +13,15 @@ You need:
 - The workflow file `docs/freshflow-workflow.json` in your repo.
 
 !!! warning "Keep your keys private"
-    Paste your API key and your Notion token only into the credential boxes in n8n. Never put them in a file, in your repo, in the terminal or in a screenshot. Treat your webhook path like a password too: paste it only into the terminal with `read -rs`, and never into a file or a screenshot.
+    Paste your API key and your Notion token only into the credential boxes in n8n. Never put them in a file, in your repo, in the terminal or in a screenshot. Treat your webhook path like a password too. You make your own path in step 9. Paste it only into n8n and into the terminal with `read -rs`, and never into a file or a screenshot.
 
 ## Steps
 
 ### 1. Open a Linux terminal
 
 1. Open your FreshFlow repo on GitHub.
-2. Click **Code**, then the **Codespaces** tab.
-3. Click **Create codespace on main**.
+2. Select **Code**, then the **Codespaces** tab.
+3. Select **Create codespace on main**.
 
 A code editor opens in your browser. At the bottom you should see a terminal with a prompt that ends in `(main) $`.
 
@@ -78,52 +78,68 @@ Wait about 30 seconds. You should see a line that starts with `Version:` and the
 The terminal stays busy while n8n runs. Do not close it and do not press **Ctrl + C**.
 
 !!! note
-    You may see notices about settings that will change in a future version. They are not errors. A pop-up may say that port 5678 is available. Close the pop-up and do not click **Make Public**.
+    You may see notices about settings that will change in a future version. They are not errors. A pop-up may say that port 5678 is available. Close the pop-up and do not select **Make Public**.
 
 ### 6. Open n8n in your browser
 
-1. In the panel at the bottom, click the **Ports** tab.
+1. In the panel at the bottom, select the **Ports** tab.
 2. Find port **5678**. Check that **Visibility** says **Private**.
-3. Hover over the address and click the globe icon (**Open in Browser**).
+3. Hover over the address and select the globe icon (**Open in Browser**).
 
 You should see the page **Set up owner account**.
 
 4. Enter your email, your name and a new password. This account lives only inside your own n8n.
-5. Click **Next**. If n8n asks questions about you, click **Get started**. If it offers a free licence key, click **Skip**.
+5. Select **Next**. If n8n asks questions about you, select **Get started**. If it offers a free license key, select **Skip**.
 
 You should see the n8n home page with an empty list of workflows.
 
 ### 7. Import the workflow
 
-1. In the left menu, click **+**, then **Workflow**.
-2. Click the three dots (**...**) next to the workflow name, then **Import from URL**.
+1. In the left menu, select **+**, then **Workflow**.
+2. Select the three dots (**...**) next to the workflow name, then **Import from URL**.
 3. Enter this address:
 
         https://raw.githubusercontent.com/karicherlamahesh-hub/freshflow-ai-content-pipeline/main/docs/freshflow-workflow.json
 
 If you use your own copy of the repo, replace `karicherlamahesh-hub` with your GitHub user name. The repo must be public, or the address will not open.
 
-You should see the workflow with the nodes **Webhook**, **Writer**, **Checker**, **Translation**, **Save to Notion** and **Save error to Notion**. Some nodes have a red mark because they have no credentials yet.
+You should see the workflow with the nodes **Webhook**, **Writer**, **Checker**, **Translator**, **Save to Notion** and **Save error to Notion**. Some nodes have a red mark because they have no credentials yet.
 
 ### 8. Add your credentials
 
-1. Double-click the **Writer** node.
-2. Next to **Credential**, click **Connect to Anthropic**, then create a new credential.
-3. Paste your API key into **API Key** and click **Save**.
-4. Open the **Checker** node and the **Translation** node. In each one, choose the same credential from the **Credential** list.
-5. Double-click **Save to Notion**. Open the **Credential** list, click **Create new credential**, paste your token into **Internal Integration Secret** and click **Save**.
-6. Double-click **Save error to Notion** and choose the same Notion credential from the **Credential** list.
+1. Double-select the **Writer** node.
+2. Next to **Credential**, select **Connect to Anthropic**, then create a new credential.
+3. Paste your API key into **API Key** and select **Save**.
+4. Open the **Checker** node and the **Translator** node. In each one, select the same credential from the **Credential** list.
+5. Open **Save to Notion**. Open the **Credential** list, select **Create new credential**, paste your token into **Internal Integration Secret** and select **Save**.
+6. Open **Save error to Notion** and select the same Notion credential from the **Credential** list.
 7. Press **Ctrl + S**.
 
 You should see no red marks on the nodes.
 
-### 9. Publish the workflow
+### 9. Set your webhook path
 
-Click **Publish** at the top right.
+The workflow file has the placeholder path `your-webhook-path`. Everyone who reads this guide knows it, so replace it with a path of your own before you publish.
+
+1. In the terminal panel, select the **+** icon to open a second terminal.
+2. In the second terminal, run:
+
+        cat /proc/sys/kernel/random/uuid
+
+3. Select the code that appears and press **Ctrl + Shift + C**. Don't take a screenshot of it.
+4. In n8n, open the **Webhook** node.
+5. In the **Path** box, press **Ctrl + A**, then **Ctrl + V**. Close the node.
+6. Press **Ctrl + S**.
+
+You should see a code of 36 characters, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+
+### 10. Publish the workflow
+
+Select **Publish** at the top right.
 
 In a codespace you may see **Connection lost** at the top right instead of the **Publish** button. This is a known problem with the Codespaces proxy. Publish the workflow from the command line instead:
 
-1. In the terminal panel, click the **+** icon to open a second terminal.
+1. Go to the second terminal that you opened in step 9.
 2. Run:
 
         ID=$(docker exec n8n n8n list:workflow | cut -d'|' -f1)
@@ -133,11 +149,11 @@ You should see a line that starts with `Publishing workflow with ID:`.
 
 The list command prints one line for each workflow, in the form `ID|name`. The first command keeps only the part before the `|`. If you have more than one workflow, run `docker exec n8n n8n list:workflow` on its own, copy the ID of your FreshFlow workflow, and use it in place of `"$ID"`.
 
-### 10. Save your webhook path
+### 11. Save your webhook path
 
 Your workflow starts when a request reaches its webhook. You send the request from the terminal, so you need the path.
 
-1. In n8n, double-click the **Webhook** node.
+1. In n8n, open the **Webhook** node.
 2. In the **Path** box, press **Ctrl + A**, then **Ctrl + C**. Close the node.
 3. In the second terminal, run:
 
@@ -148,7 +164,7 @@ Your workflow starts when a request reaches its webhook. You send the request fr
 
         echo -n "$P" | wc -c
 
-You should see `36`. The path that n8n makes by itself has 36 characters. If you typed your own path, you will see a different number, and that is fine.
+You should see `36`, because the code from step 9 has 36 characters. If you used a path of your own, you see a different number, and that is fine.
 
 ## Check that it works
 
@@ -177,7 +193,7 @@ Open your **FreshFlow Content Review** table. A new row should appear with your 
 | --- | --- |
 | Approved | The draft passed all rules. |
 | Refused | The request gave no product facts, so FreshFlow wrote nothing. |
-| Needs human review | The checker found a claim that the request does not support. |
+| Needs human review | The Checker node found a claim that the request does not support. |
 
 The request above has no product facts, so the status should be **Refused**. This is the correct result. It shows that FreshFlow refuses to invent facts.
 
@@ -189,9 +205,9 @@ When you finish:
 
 1. In the second terminal, run `unset P` to remove the webhook path from memory.
 2. In the first terminal, press **Ctrl + C** to stop n8n. Your workflow stays in the `n8n_data` volume.
-3. Stop your codespace. Open `github.com/codespaces`, click the three dots next to your codespace, and click **Stop codespace**. This saves your free hours.
+3. Stop your codespace. Open `github.com/codespaces`, select the three dots next to your codespace, and select **Stop codespace**. This saves your free hours.
 
-To use it again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 10, because the variable `P` is gone after you stop.
+To use it again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 11, because the variable `P` is gone after you stop.
 
 To learn more, see the [API quick start](api-quick-start.md) and the [API reference](api-reference.md).
 
