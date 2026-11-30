@@ -1,19 +1,20 @@
 # Set up FreshFlow on Linux with Docker
 
-This guide shows you how to run FreshFlow on a Linux machine with Docker. You use GitHub Codespaces, so you need no install on your own computer. At the end, a test request creates a new row in your Notion table.
+This guide shows you how to run FreshFlow on a Linux machine with Docker. You use GitHub Codespaces, which gives you a Linux machine in your browser, so you don't install anything on your own computer. At the end, a test request creates a new row in your Notion table.
 
 ## Before you start
 
 You need:
 
-- A GitHub account with **Codespaces**. The free plan gives 120 core hours a month, which is about 60 hours on the default 2-core codespace.
+- A GitHub account with Codespaces. The free plan gives 120 core hours a month, which is about 60 hours on the default 2-core codespace.
 - A web browser.
 - An Anthropic API key.
-- A Notion integration token, and the **FreshFlow Content Review** table shared with that integration.
+- A Notion integration token. In Notion, this is called an internal integration secret.
+- Two Notion tables, both shared with that integration: the **FreshFlow Content Review** table for results, and a second table for errors, with the columns **Request** and **Error details**.
 - The workflow file `docs/freshflow-workflow.json` in your repo.
 
 !!! warning "Keep your keys private"
-    Paste your API key and your Notion token only into the credential boxes in n8n. Never put them in a file, in your repo, in the terminal or in a screenshot. Treat your webhook path like a password too. You make your own path in step 9. Paste it only into n8n and into the terminal with `read -rs`, and never into a file or a screenshot.
+    Paste your API key and your Notion token only into the credential boxes in n8n. Never put them in a file, in your repo, in the terminal, or in a screenshot. Treat your webhook path like a password too. You make your own path in step 10. Paste it only into n8n and into the terminal with `read -rs`, and never into a file or a screenshot.
 
 ## Steps
 
@@ -41,11 +42,11 @@ Then run:
 docker ps
 ```
 
-You should see only a header line (`CONTAINER ID`, `IMAGE`, and so on). An empty list means no container is running. If you see an error instead, close the terminal, open a new one and run the command again.
+You should see only a header line (`CONTAINER ID` and `IMAGE`). An empty list means no container is running. If you see an error instead, close the terminal, open a new one, and run the command again.
 
 ### 3. Create a storage volume
 
-n8n keeps your workflows and credentials in a Docker volume. Run:
+A Docker volume is a storage space that stays on the machine after a container stops. n8n keeps your workflows and credentials in it. Run:
 
 ```bash
 docker volume create n8n_data
@@ -55,7 +56,7 @@ You should see `n8n_data` printed on the next line.
 
 ### 4. Download n8n
 
-Run:
+Docker needs the n8n image, which is the packaged program. Run:
 
 ```bash
 docker pull docker.n8n.io/n8nio/n8n
@@ -71,27 +72,27 @@ Run this as one line:
 docker run -it --rm --name n8n -p 5678:5678 -e GENERIC_TIMEZONE=Asia/Kolkata -e TZ=Asia/Kolkata -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -e N8N_RUNNERS_ENABLED=true -e N8N_PROXY_HOPS=1 -e WEBHOOK_URL="https://${CODESPACE_NAME}-5678.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/" -e N8N_EDITOR_BASE_URL="https://${CODESPACE_NAME}-5678.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/" -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
 ```
 
-If you are not in India, change the two timezone values (`GENERIC_TIMEZONE` and `TZ`) to your own, for example `Europe/London`.
+If you aren't in India, change the two timezone values (`GENERIC_TIMEZONE` and `TZ`) to your own, for example `Europe/London`.
 
 Wait about 30 seconds. You should see a line that starts with `Version:` and the line `Editor is now accessible via`.
 
-The terminal stays busy while n8n runs. Do not close it and do not press **Ctrl + C**.
+The terminal stays busy while n8n runs. Don't close it, and don't press **Ctrl + C**.
 
 !!! note
-    You may see notices about settings that will change in a future version. They are not errors. A pop-up may say that port 5678 is available. Close the pop-up and do not select **Make Public**.
+    You may see notices about settings that will change in a future version. They aren't errors. A pop-up may say that port 5678 is available. Close the pop-up. Don't select **Make Public**.
 
 ### 6. Open n8n in your browser
 
 1. In the panel at the bottom, select the **Ports** tab.
-2. Find port **5678**. Check that **Visibility** says **Private**.
+2. Find port 5678. Check that **Visibility** says **Private**.
 3. Hover over the address and select the globe icon (**Open in Browser**).
 
-You should see the page **Set up owner account**.
+    You should see the page **Set up owner account**.
 
-4. Enter your email, your name and a new password. This account lives only inside your own n8n.
+4. Enter your email, your name, and a new password. This account lives only inside your own n8n.
 5. Select **Next**. If n8n asks questions about you, select **Get started**. If it offers a free license key, select **Skip**.
 
-You should see the n8n home page with an empty list of workflows.
+    You should see the n8n home page with an empty list of workflows.
 
 ### 7. Import the workflow
 
@@ -101,13 +102,13 @@ You should see the n8n home page with an empty list of workflows.
 
         https://raw.githubusercontent.com/karicherlamahesh-hub/freshflow-ai-content-pipeline/main/docs/freshflow-workflow.json
 
-If you use your own copy of the repo, replace `karicherlamahesh-hub` with your GitHub user name. The repo must be public, or the address will not open.
+If you use your own copy of the repo, replace `karicherlamahesh-hub` with your GitHub username. The repo must be public, or the address won't open.
 
-You should see the workflow with the nodes **Webhook**, **Writer**, **Checker**, **Translator**, **Save to Notion** and **Save error to Notion**. Some nodes have a red mark because they have no credentials yet.
+You should see the workflow with 11 nodes: **Webhook**, **Content request form**, **Writer**, **Parse writer output**, **Checker**, **Parse checker result**, **Set final status**, **Translator**, **Parse translation**, **Save to Notion**, and **Save error to Notion**. Some nodes have a red mark because they have no credentials yet.
 
 ### 8. Add your credentials
 
-1. Double-select the **Writer** node.
+1. Double-click the **Writer** node.
 2. Next to **Credential**, select **Connect to Anthropic**, then create a new credential.
 3. Paste your API key into **API Key** and select **Save**.
 4. Open the **Checker** node and the **Translator** node. In each one, select the same credential from the **Credential** list.
@@ -117,7 +118,20 @@ You should see the workflow with the nodes **Webhook**, **Writer**, **Checker**,
 
 You should see no red marks on the nodes.
 
-### 9. Set your webhook path
+### 9. Choose your Notion tables
+
+The workflow file doesn't contain your Notion tables, so you choose them yourself.
+
+1. Open the **Save to Notion** node.
+2. In the table list, select your **FreshFlow Content Review** table. If the list is empty, share the table with your integration in Notion, then reopen the node.
+3. Close the node.
+4. Open the **Save error to Notion** node.
+5. In the table list, select your error table.
+6. Close the node and press **Ctrl + S**.
+
+You should see the name of each table in its node.
+
+### 10. Set your webhook path
 
 The workflow file has the placeholder path `your-webhook-path`. Everyone who reads this guide knows it, so replace it with a path of your own before you publish.
 
@@ -126,20 +140,20 @@ The workflow file has the placeholder path `your-webhook-path`. Everyone who rea
 
         cat /proc/sys/kernel/random/uuid
 
-3. Select the code that appears and press **Ctrl + Shift + C**. Don't take a screenshot of it.
+    You should see an ID of 36 characters, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+
+3. Select the ID that appears and press **Ctrl + Shift + C**. Don't take a screenshot of it.
 4. In n8n, open the **Webhook** node.
 5. In the **Path** box, press **Ctrl + A**, then **Ctrl + V**. Close the node.
 6. Press **Ctrl + S**.
 
-You should see a code of 36 characters, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+### 11. Publish the workflow
 
-### 10. Publish the workflow
+If you see the **Publish** button at the top right, select it.
 
-Select **Publish** at the top right.
+In a codespace you may see **Connection lost** instead of the **Publish** button. If that happens, publish the workflow from the command line:
 
-In a codespace you may see **Connection lost** at the top right instead of the **Publish** button. This is a known problem with the Codespaces proxy. Publish the workflow from the command line instead:
-
-1. Go to the second terminal that you opened in step 9.
+1. Go to the second terminal that you opened in step 10.
 2. Run:
 
         ID=$(docker exec n8n n8n list:workflow | cut -d'|' -f1)
@@ -149,7 +163,7 @@ You should see a line that starts with `Publishing workflow with ID:`.
 
 The list command prints one line for each workflow, in the form `ID|name`. The first command keeps only the part before the `|`. If you have more than one workflow, run `docker exec n8n n8n list:workflow` on its own, copy the ID of your FreshFlow workflow, and use it in place of `"$ID"`.
 
-### 11. Save your webhook path
+### 12. Save your webhook path
 
 Your workflow starts when a request reaches its webhook. You send the request from the terminal, so you need the path.
 
@@ -164,7 +178,7 @@ Your workflow starts when a request reaches its webhook. You send the request fr
 
         echo -n "$P" | wc -c
 
-You should see `36`, because the code from step 9 has 36 characters. If you used a path of your own, you see a different number, and that is fine.
+You should see `36`, because the ID from step 10 has 36 characters. If you used a path of your own, you see a different number, and that is fine.
 
 ## Check that it works
 
@@ -183,7 +197,7 @@ You should see:
 HTTP 200
 ```
 
-This means the workflow started. It is not finished yet. Wait 1 to 2 minutes.
+This means the workflow started. It isn't finished yet. Wait 1 to 2 minutes.
 
 ### Check the result in Notion
 
@@ -192,23 +206,21 @@ Open your **FreshFlow Content Review** table. A new row should appear with your 
 | Status | What it means |
 | --- | --- |
 | Approved | The draft passed all rules. |
-| Refused | The request gave no product facts, so FreshFlow wrote nothing. |
-| Needs human review | The Checker node found a claim that the request does not support. |
+| Refused | The request has no facts to work from, or it can't be written safely. |
+| Needs human review | The request is vague, or the Checker node is unsure, for example about a claim with no source. |
 
 The request above has no product facts, so the status should be **Refused**. This is the correct result. It shows that FreshFlow refuses to invent facts.
 
-If no new row appears after 2 minutes, see [Troubleshooting](troubleshooting.md).
+If no new row appears after 2 minutes, or if any step fails, read the [Troubleshooting guide](troubleshooting.md).
 
 ## Clean up
 
-When you finish:
+When you finish, do these steps:
 
 1. In the second terminal, run `unset P` to remove the webhook path from memory.
 2. In the first terminal, press **Ctrl + C** to stop n8n. Your workflow stays in the `n8n_data` volume.
-3. Stop your codespace. Open `github.com/codespaces`, select the three dots next to your codespace, and select **Stop codespace**. This saves your free hours.
+3. Stop your codespace. Open the [GitHub Codespaces page](https://github.com/codespaces), select the three dots next to your codespace, and select **Stop codespace**. This saves your free hours.
 
-To use it again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 11, because the variable `P` is gone after you stop.
+To use it again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 12, because the variable `P` is gone after you stop.
 
-To learn more, see the [API quick start](api-quick-start.md) and the [API reference](api-reference.md).
-
-If a step fails, see [Troubleshooting](troubleshooting.md).
+For next steps, read the [API quick start](api-quick-start.md) and the [API reference](api-reference.md).
