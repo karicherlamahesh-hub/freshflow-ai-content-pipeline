@@ -266,7 +266,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "e45c01de-6406-45dc-b86c-a1371f7329d9",
+        "path": "your-webhook-path",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
