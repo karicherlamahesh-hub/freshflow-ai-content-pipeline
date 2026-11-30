@@ -22,6 +22,7 @@ nav:
   - Glossary: glossary.md
   - FAQ: faq.md
   - Changelog: changelog.md
+  - Release notes: release-notes.md
 
 plugins:
   - search
