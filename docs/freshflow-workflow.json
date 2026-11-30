@@ -31,7 +31,7 @@
       "name": "Writer",
       "credentials": {
         "anthropicApi": {
-          "id": "B5ofFVh7Lqo4GD6o",
+          "id": "YOUR-ANTHROPIC-CREDENTIAL-ID",
           "name": "Anthropic account"
         }
       },
@@ -79,7 +79,7 @@
       "name": "Checker",
       "credentials": {
         "anthropicApi": {
-          "id": "B5ofFVh7Lqo4GD6o",
+          "id": "YOUR-ANTHROPIC-CREDENTIAL-ID",
           "name": "Anthropic account"
         }
       }
@@ -151,7 +151,7 @@
       "name": "Translator",
       "credentials": {
         "anthropicApi": {
-          "id": "B5ofFVh7Lqo4GD6o",
+          "id": "YOUR-ANTHROPIC-CREDENTIAL-ID",
           "name": "Anthropic account"
         }
       }
@@ -175,7 +175,7 @@
         "dataSourceId": {
           "__rl": true,
           "mode": "list",
-          "value": "4176404d-046c-80f9-a6d9-000b0c5a72cf"
+          "value": "YOUR-NOTION-TABLE-ID"
         },
         "title": "={{ $json.request.substring(0, 60) }}",
         "propertiesUi": {
@@ -218,7 +218,7 @@
       "name": "Save to Notion",
       "credentials": {
         "notionApi": {
-          "id": "1KoT6HbQRYdpCGGB",
+          "id": "YOUR-NOTION-CREDENTIAL-ID",
           "name": "Notion account"
         }
       }
@@ -228,10 +228,10 @@
         "resource": "databasePage",
         "dataSourceId": {
           "__rl": true,
-          "value": "41a6404d-046c-80a4-96f8-000b0ceeb1d9",
+          "value": "YOUR-NOTION-TABLE-ID",
           "mode": "list",
-          "cachedResultName": "41a6404d-046c-80a4-96f8-000b0ceeb1d9",
-          "cachedResultUrl": "https://app.notion.com/p/41a6404d046c80fe9477cb5c8afd27f4"
+          "cachedResultName": "YOUR-NOTION-TABLE-NAME",
+          "cachedResultUrl": "https://www.notion.so/YOUR-NOTION-TABLE-ID"
         },
         "title": "={{ 'Failed: ' + ($('Content request form').first().json.Request || '(no request text)').substring(0, 50) }}",
         "propertiesUi": {
@@ -258,7 +258,7 @@
       "name": "Save error to Notion",
       "credentials": {
         "notionApi": {
-          "id": "1KoT6HbQRYdpCGGB",
+          "id": "YOUR-NOTION-CREDENTIAL-ID",
           "name": "Notion account"
         }
       }
@@ -420,7 +420,7 @@
   "versionId": "fba9aa33-8f22-4bfb-9c64-615cdea92d03",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "967dfcba3454a5bf2991cac23f70b723136baef4e8d629e25d5be22e75a45fbd"
+    "instanceId": "YOUR-INSTANCE-ID"
   },
   "nodeGroups": [],
   "id": "JYHARMNLtkSKJ9D1",
