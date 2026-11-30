@@ -7,6 +7,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Portfolio: portfolio.md
   - Quick start: quick-start.md
   - Setup guide: setup-guide.md
   - Troubleshooting: troubleshooting.md

@@ -4,6 +4,7 @@ All notable changes to the FreshFlow docs.
 
 ## November 30, 2026
 
+- Added the portfolio page, with five samples and a short note on each.
 - Fixed the setup guide after a review with the docs-review skill. It now has twelve steps, including new steps to choose your Notion tables and to set your own webhook path.
 - Added the style guide page with the FreshFlow writing guidelines.
 - Added the README rewrite sample, with the original README, the rewrite, and a table of changes.
