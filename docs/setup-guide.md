@@ -10,7 +10,7 @@ You need:
 - A web browser.
 - An Anthropic API key.
 - A Notion integration token. In Notion, this is called an internal integration secret.
-- Two Notion tables, both shared with that integration: the **FreshFlow Content Review** table for results, and a second table for errors, with the columns **Request** and **Error details**.
+- Two Notion tables, both shared with that integration: the **FreshFlow Content Review** table for results, with the columns **Request**, **Status**, **Content**, **Attempts**, **Checker Notes**, and **Translation**; and a second table for errors, with the columns **Request** and **Error details**.
 - The workflow file `docs/freshflow-workflow.json` in your repo.
 
 !!! warning "Keep your keys private"
@@ -108,7 +108,7 @@ You should see the workflow with 11 nodes: **Webhook**, **Content request form**
 
 ### 8. Add your credentials
 
-1. Double-click the **Writer** node.
+1. Open the **Writer** node.
 2. Next to **Credential**, select **Connect to Anthropic**, then create a new credential.
 3. Paste your API key into **API Key** and select **Save**.
 4. Open the **Checker** node and the **Translator** node. In each one, select the same credential from the **Credential** list.
@@ -120,7 +120,7 @@ You should see no red marks on the nodes.
 
 ### 9. Choose your Notion tables
 
-The workflow file doesn't contain your Notion tables, so you choose them yourself.
+The workflow file points to the author's Notion tables, which you can't open. Choose your own tables instead.
 
 1. Open the **Save to Notion** node.
 2. In the table list, select your **FreshFlow Content Review** table. If the list is empty, share the table with your integration in Notion, then reopen the node.
@@ -142,7 +142,7 @@ The workflow file has the placeholder path `your-webhook-path`. Everyone who rea
 
     You should see an ID of 36 characters, in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
 
-3. Select the ID that appears and press **Ctrl + Shift + C**. Don't take a screenshot of it.
+3. Highlight the ID, then press **Ctrl + Shift + C**. Don't take a screenshot of it.
 4. In n8n, open the **Webhook** node.
 5. In the **Path** box, press **Ctrl + A**, then **Ctrl + V**. Close the node.
 6. Press **Ctrl + S**.
@@ -221,6 +221,6 @@ When you finish, do these steps:
 2. In the first terminal, press **Ctrl + C** to stop n8n. Your workflow stays in the `n8n_data` volume.
 3. Stop your codespace. Open the [GitHub Codespaces page](https://github.com/codespaces), select the three dots next to your codespace, and select **Stop codespace**. This saves your free hours.
 
-To use it again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 12, because the variable `P` is gone after you stop.
+To use FreshFlow again later, open the codespace from the same page and start n8n again with the command from step 5. Then repeat step 12, because the variable `P` is gone after you stop.
 
 For next steps, read the [API quick start](api-quick-start.md) and the [API reference](api-reference.md).
