@@ -40,7 +40,7 @@ Not: Select Submit if the request is valid.
 
 - Use sentence case for headings and subheadings.
 - Use numbered lists for sequential steps and bullets for grouped information.
-- Use bold only for UI elements, such as button names and menu options, and for the **Note:** and **Warning:** labels.
+- Use bold only for UI elements, such as button names, menu options, and node names.
 - Use code font for code, API endpoints, JSON keys, and technical values.
 - Use the serial comma: Writer, Checker, and Translator.
 - Use descriptive link text. Don't write "click here".
@@ -51,13 +51,20 @@ Not: Select Save, then copy the workflow_id value.
 
 ## 5. Notes and warnings
 
-- Use **Note:** for additional information that helps readers understand a step.
-- Use **Warning:** for actions that could cause errors, data loss, or unexpected results.
+- On the docs site, write notes and warnings as boxes: `!!! note` and `!!! warning`. In the README, use GitHub alerts: `> [!NOTE]` and `> [!WARNING]`.
+- Use a note for additional information that helps readers understand a step.
+- Use a warning for actions that could cause errors, data loss, or unexpected results.
 - Place notes and warnings close to the relevant instructions.
 - Explain the potential impact and the action readers should take.
 - Don't use warnings for optional or general information.
 
-Write: **Note:** The workflow runs only when the webhook receives a request.<br>
+Write:
+
+```text
+!!! note
+    The workflow runs only when the webhook receives a request.
+```
+
 Not: WARNING: Please remember that the workflow may run when a request is received.
 
 ## 6. Words I always write the same way

@@ -1,4 +1,6 @@
-# Claude API call
+# Call the Claude API
+
+This page explains one API call, the building block behind the FreshFlow **Writer**, **Checker**, and **Translator** nodes.
 
 ## Table of contents
 
@@ -7,8 +9,6 @@
 - [How FreshFlow uses it](#how-freshflow-uses-it)
 - [Common errors](#common-errors)
 - [Safety](#safety)
-
-This page explains one API call, the building block behind the FreshFlow writer, checker and translator steps.
 
 ## Example
 
@@ -45,17 +45,17 @@ client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 | `anthropic.Anthropic(...)` | Creates a connection to the API using your key |
 | `model` | Which Claude model answers. FreshFlow uses `claude-haiku-5-5` |
 | `max_tokens` | The longest reply allowed. A token is about three-quarters of a word |
-| `system` | Standing instructions: role, brand guide and rules |
+| `system` | Standing instructions: role, brand guide, and rules |
 | `messages` | The conversation. Here it holds one user request |
 | `response.content[0].text` | The text of Claude's reply |
 
 ## How FreshFlow uses it
 
-| Step | `system` holds | `messages` holds |
+| Node | `system` holds | `messages` holds |
 |---|---|---|
-| Writer | Brand guide, rules, and the output format (JSON) | The content request |
-| Checker | The 10 rules and the pass, fail or unsure format | The writer's draft |
-| Translator | The glossary of terms that must stay exact | The approved draft |
+| Writer | Brand guide, rules, and the output format (JSON with a status) | The content request |
+| Checker | The rules and the output format (JSON with `pass` or `fail` and a list of problems) | The request and the Writer's draft |
+| Translator | The glossary of terms that must stay exact | The status and the draft. It translates only approved drafts |
 
 ## Common errors
 
@@ -68,5 +68,5 @@ client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 ## Safety
 
-> [!WARNING]
-> Never put your API key in code or commit it to GitHub. Keep it in a secret or an environment variable. If the key is ever shown publicly, delete it in the Console and create a new one.
+!!! warning
+    Never put your API key in code or commit it to GitHub. Keep it in a secret or an environment variable. If the key is ever shown publicly, delete it in the Console and create a new one.

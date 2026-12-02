@@ -1,6 +1,6 @@
-# Set up FreshFlow on Linux with Docker
+# Run FreshFlow in GitHub Codespaces
 
-This guide shows you how to run FreshFlow on a Linux machine with Docker. You use GitHub Codespaces, which gives you a Linux machine in your browser, so you don't install anything on your own computer. At the end, a test request creates a new row in your Notion table.
+This guide shows you how to run FreshFlow with Docker in GitHub Codespaces, which gives you a Linux machine in your browser, so you don't install anything on your own computer. The commands in step 5 use Codespaces settings, so they don't work on other Linux machines without changes. At the end, a test request creates a new row in your Notion table.
 
 ## Before you start
 
@@ -10,8 +10,21 @@ You need:
 - A web browser.
 - An Anthropic API key.
 - A Notion integration token. In Notion, this is called an internal integration secret.
-- Two Notion tables, both shared with that integration: the **FreshFlow Content Review** table for results, with the columns **Request**, **Status**, **Content**, **Attempts**, **Checker Notes**, and **Translation**; and a second table for errors, with the columns **Request** and **Error details**.
+- Two Notion tables, both shared with that integration. The column types must match the table below, or the **Save to Notion** node fails.
 - The workflow file `docs/freshflow-workflow.json` in your repo.
+
+| Table | Column | Type |
+| --- | --- | --- |
+| **FreshFlow Content Review** (results) | **Name** | Title (every Notion table has one) |
+| | **Request** | Text |
+| | **Status** | Select |
+| | **Content** | Text |
+| | **Attempts** | Number |
+| | **Checker Notes** | Text |
+| | **Translation** | Text |
+| Error table (any name) | **Name** | Title |
+| | **Request** | Text |
+| | **Error details** | Text |
 
 !!! warning "Keep your keys private"
     Paste your API key and your Notion token only into the credential boxes in n8n. Never put them in a file, in your repo, in the terminal, or in a screenshot. Treat your webhook path like a password too. You make your own path in step 10. Paste it only into n8n and into the terminal with `read -rs`, and never into a file or a screenshot.
@@ -205,9 +218,9 @@ Open your **FreshFlow Content Review** table. A new row should appear with your 
 
 | Status | What it means |
 | --- | --- |
-| Approved | The draft passed all rules. |
-| Refused | The request has no facts to work from, or it can't be written safely. |
-| Needs human review | The request is vague, or the Checker node is unsure, for example about a claim with no source. |
+| Approved | The **Checker** node passed the draft. |
+| Refused | The **Writer** node refused, because the request has no facts to work from or can't be written safely. |
+| Needs human review | The **Checker** node failed the draft, for example because of a claim with no source. |
 
 The request above has no product facts, so the status should be **Refused**. This is the correct result. It shows that FreshFlow refuses to invent facts.
 

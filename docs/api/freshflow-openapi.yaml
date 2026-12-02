@@ -7,7 +7,7 @@ servers:
   - url: https://YOUR-N8N-HOST/webhook
     description: Production. This is a placeholder for your own n8n address.
   - url: https://YOUR-N8N-HOST/webhook-test
-    description: Test mode. After you click Execute workflow in n8n, it works for one call only. This is a placeholder for your own n8n address.
+    description: Test mode. After you select Execute workflow in n8n, it works for one call only. This is a placeholder for your own n8n address.
 paths:
   /your-webhook-path:
     post:
@@ -41,7 +41,7 @@ paths:
               example:
                 message: Workflow was started
         '404':
-          description: The webhook is not registered. In test mode this happens when n8n is not listening. Click Execute workflow in n8n, then send the call again. The test webhook works for one call after each click.
+          description: The webhook is not registered. In test mode this happens when n8n isn't listening. Select Execute workflow in n8n, then send the call again. The test webhook works for one call each time you select it.
           content:
             application/json:
               schema:

@@ -20,8 +20,8 @@ It shows that I can document an API for developers, including requests, response
 
 ## 3. Setup guide and troubleshooting guide
 
-These are a 12-step guide to run FreshFlow on your own machine, and a guide that fixes eight common problems.
-They show that I can write clear, tested steps for Linux, Docker, and n8n, and organize problems so a reader can find a fix fast.
+These are a 12-step guide to run FreshFlow in GitHub Codespaces with Docker, and a guide that fixes eight common problems.
+They show that I can write clear, tested steps for a Linux terminal, Docker, and n8n, and organize problems so a reader can find a fix fast.
 
 - [Setup guide](setup-guide.md)
 - [Troubleshooting](troubleshooting.md)

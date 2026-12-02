@@ -2,6 +2,8 @@
 
 A status code is a 3-digit number that a server sends back after every API request. It tells you if the request worked.
 
+The FreshFlow webhook returns 200 when the workflow starts and 404 when the webhook isn't registered. For both, see the [API quick start](api-quick-start.md#what-the-answers-mean). The other codes on this page can come from other APIs, such as the Claude API.
+
 ## 200 OK
 Your request worked, and the server sent back what you asked for.
 
@@ -27,7 +29,7 @@ You asked the server to show you something, but the server couldn't find it.
 
 **What to do:** check the URL and the ID for spelling mistakes.
 
-## 500 Server Error
+## 500 Internal Server Error
 Your request reached the server, but the server encountered a problem and couldn't complete your request.
 
-**What to do:** this is not your mistake. Wait a little and try again. If it keeps happening, tell the server's owner.
+**What to do:** this isn't your mistake. Wait a little and try again. If it keeps happening, tell the server's owner.

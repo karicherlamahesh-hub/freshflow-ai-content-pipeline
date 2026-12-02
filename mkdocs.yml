@@ -7,23 +7,28 @@ theme:
 
 nav:
   - Home: index.md
-  - Portfolio: portfolio.md
-  - Quick start: quick-start.md
-  - Setup guide: setup-guide.md
-  - Troubleshooting: troubleshooting.md
-  - How it works: how-it-works.md
-  - API call: api-call.md
-  - HTTP status codes: http-status-codes.md
-  - API basics: api-basics.md
-  - API quick start: api-quick-start.md
-  - API reference: api-reference.md
-  - Rules: rules.md
-  - Style guide: style-guide.md
-  - README rewrite sample: readme-rewrite.md
-  - Glossary: glossary.md
-  - FAQ: faq.md
-  - Changelog: changelog.md
-  - Release notes: release-notes.md
+  - Get started:
+      - Setup guide: setup-guide.md
+      - Troubleshooting: troubleshooting.md
+      - Build it step by step: quick-start.md
+  - Concepts:
+      - How it works: how-it-works.md
+      - Brand guide and rules: rules.md
+  - API:
+      - API quick start: api-quick-start.md
+      - API reference: api-reference.md
+      - Call the Claude API: api-call.md
+      - API concepts: api-basics.md
+      - HTTP status codes: http-status-codes.md
+  - Reference:
+      - Glossary: glossary.md
+      - FAQ: faq.md
+      - Changelog: changelog.md
+      - Release notes: release-notes.md
+  - About:
+      - Portfolio: portfolio.md
+      - Style guide: style-guide.md
+      - README rewrite sample: readme-rewrite.md
 
 plugins:
   - search
