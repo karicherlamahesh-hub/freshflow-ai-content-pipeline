@@ -1,36 +1,41 @@
-# API basics
+# API concepts
 
-A short guide to how APIs work, using the calls from the FreshFlow project.
+A short guide to how APIs work, with examples from a Postman collection. Calls 1 to 4 use a free test API, and call 5 starts the FreshFlow workflow.
 
-## What is an API
-API is a messenger that allows two different software applications to communicate and exchange information with each other.
+## What an API is
+
+An API is a messenger that lets two software applications communicate and exchange information.
 
 For example, when you order food in a delivery app, the app sends your order to the restaurant's system through an API.
 
 ## Parts of a request
-When an application communicates with another application using an API, it sends a request.
 
-- **Method:** what you want to do (GET, POST, PUT or DELETE).
+When an application asks another application for something through an API, it sends a request.
+
+- **Method:** what you want to do (GET, POST, PUT, or DELETE).
 - **URL:** the address where you send the request.
 - **Headers:** extra information, such as the data type or an API key.
 - **Body:** the data you send, used with POST and PUT.
 
 ## Parts of a response
-When an application sends a request to a server through an API, the server processes that request and sends back a response.
 
-- **Status code:** a number that tells you if it worked, such as 200, 201 or 404.
+The server processes the request and sends back a response.
+
+- **Status code:** a number that tells you if it worked, such as 200, 201, or 404. See [HTTP status codes](http-status-codes.md).
 - **Body:** the data that comes back, usually in JSON.
 
 ## JSON in one minute
-JSON is a simple format used to store and exchange data between different applications.
 
-It has five types: string (text), number, boolean (true or false), object (key and value pairs in curly brackets) and array (a list in square brackets).
+JSON is a simple text format for storing and exchanging data between applications.
+
+It has six types: string (text), number, boolean (true or false), null (no value), object (key and value pairs in curly brackets), and array (a list in square brackets).
 
 ```json
 {
   "title": "FreshFlow stock alert",
   "userId": 1,
   "sent": true,
+  "readAt": null,
   "tags": ["stock", "alert"]
 }
 ```
@@ -48,6 +53,6 @@ It has five types: string (text), number, boolean (true or false), object (key a
 ## Try the collection yourself
 
 1. Download `postman/freshflow-api-basics.postman_collection.json` from this repository.
-2. In Postman, click **Import** and choose the file.
+2. In Postman, select **Import** and choose the file.
 3. Calls 1 to 4 work straight away, because they use a free test API.
 4. For call 5, create an environment with a variable named `freshflow_webhook_url` and paste your own n8n webhook URL. The URL in the file is only a placeholder.
